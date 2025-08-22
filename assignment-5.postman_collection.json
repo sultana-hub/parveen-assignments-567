@@ -1,0 +1,419 @@
+{
+	"info": {
+		"_postman_id": "e7c8f2f4-cbef-4aba-8a15-e5bba8ad4cf6",
+		"name": "assignment-5",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "14898919"
+	},
+	"item": [
+		{
+			"name": "user/register",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "userName",
+							"value": "Icy Ghosh",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "icy@yopmail.com",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "abcd",
+							"type": "text"
+						},
+						{
+							"key": "profilePic",
+							"type": "file",
+							"src": "/C:/Users/cst_s/OneDrive/Pictures/cat2.jpg"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/user/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"user",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user/verify/email",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"icy@yopmail.com\",\r\n    \"otp\": \"6310\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/user/verify/email",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"user",
+						"verify",
+						"email"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user/resend/otp",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\":\"icy@yopmail.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/user/resend/otp",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"user",
+						"resend",
+						"otp"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user/login",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"icy@yopmail.com\",\r\n    \"password\": \"abcd\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/user/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"user",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "movie/create",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"movieName\": \"Leo\",\r\n  \"genre\": \"Thriller\",\r\n  \"language\": \"Tamil\",\r\n  \"duration\": \"164 min\",\r\n  \"cast\": [\"Vijay\", \"Trisha\", \"Sanjay Dutt\"],\r\n  \"director\": \"Lokesh Kanagaraj\",\r\n  \"releaseDate\": \"2023-10-19\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/movie/create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"movie",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "movie/list",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:2001/api/movie/list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"movie",
+						"list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "theater/getMovie/68a5ce16c6c268f2b56d4776",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:2001/api/theater/getMovie/68a5ce16c6c268f2b56d4776",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"theater",
+						"getMovie",
+						"68a5ce16c6c268f2b56d4776"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "theater/addTheater",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"theaterName\": \"Cinemas 89\",\r\n  \"location\": \"Kolkata\",\r\n  \"numberOfScreens\": 6,\r\n  \"numberOfSeat\": 300,\r\n  \"movieId\": [\r\n    \"68a5ce16c6c268f2b56d4776\",\r\n    \"68a5ce47c6c268f2b56d4778\"\r\n  ],\r\n  \"showTimings\": [\r\n    { \"time\": \"10:00 AM\", \"availableSeats\": 300 },\r\n    { \"time\": \"2:00 PM\", \"availableSeats\": 300 },\r\n    { \"time\": \"7:00 PM\", \"availableSeats\": 300 }\r\n  ]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/theater/addTheater",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"theater",
+						"addTheater"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete /booking",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"movieId\": \"68a5ce16c6c268f2b56d4776\",\r\n  \"userId\": \"64f8c3e2a6b8c9f123456789\",\r\n  \"theaterId\": \"68a5d531364d1449aa1f72ce\",\r\n  \"showTime\": \"10:00 AM\",\r\n  \"numberOfTicket\": 3\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/ticket/booking/68a68a45648f1a7f638cfd07",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"ticket",
+						"booking",
+						"68a68a45648f1a7f638cfd07"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/ticket/booking/",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"movieId\": \"68a5ce16c6c268f2b56d4776\",\r\n  \"userId\": \"64f8c3e2a6b8c9f123456789\",\r\n  \"theaterId\": \"68a5d531364d1449aa1f72ce\",\r\n  \"showTime\": \"10:00 AM\",\r\n  \"numberOfTicket\": 3\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/ticket/booking/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"ticket",
+						"booking",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:2001/api/ticket/bookings/64f8c3e2a6b8c9f123456789",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:2001/api/ticket/bookings/64f8c3e2a6b8c9f123456789",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"ticket",
+						"bookings",
+						"64f8c3e2a6b8c9f123456789"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reports/movies-bookings",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:2001/api/ticket/reports/movies-bookings",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"ticket",
+						"reports",
+						"movies-bookings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/reports/bookings-by-theater",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:2001/api/ticket/reports/bookings-by-theater",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"ticket",
+						"reports",
+						"bookings-by-theater"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ticket/booking-summary/68a5c2ac1e7d7957f63d4811",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:2001/api/ticket/booking-summary/68a5c2ac1e7d7957f63d4811",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"ticket",
+						"booking-summary",
+						"68a5c2ac1e7d7957f63d4811"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

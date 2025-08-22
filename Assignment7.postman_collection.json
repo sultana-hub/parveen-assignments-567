@@ -1,0 +1,547 @@
+{
+	"info": {
+		"_postman_id": "e3fbf85e-b455-42b9-a538-73a427b2829e",
+		"name": "Assignment7",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "14898919"
+	},
+	"item": [
+		{
+			"name": "user",
+			"item": [
+				{
+					"name": "register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\":\"parveen\",\r\n    \"email\":\"parveen@gmail.com\",\r\n    \"password\":\"abcd\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:2001/api/auth/signup",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "2001",
+							"path": [
+								"api",
+								"auth",
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"parveen@gmail.com\",\r\n    \"password\":\"abcd\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:2001/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "2001",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "verify",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"parveen@gmail.com\",\r\n    \"otp\":\"4484\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:2001/api/auth/verify",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "2001",
+							"path": [
+								"api",
+								"auth",
+								"verify"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGE3MzdhYjA2MDg0MDU5MzgyYWM5Y2QiLCJuYW1lIjoicGFydmVlbiIsImVtYWlsIjoicGFydmVlbkBnbWFpbC5jb20iLCJpYXQiOjE3NTU3ODkzNjgsImV4cCI6MTc1NTc5NjU2OH0.avwRqsIs_PcbwtqYgDVPW3EoVUunD6GMQrJB1b5hrJc",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:2001/api/users/me",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "2001",
+							"path": [
+								"api",
+								"users",
+								"me"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "task",
+			"item": [
+				{
+					"name": "add task",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGE3MzdhYjA2MDg0MDU5MzgyYWM5Y2QiLCJuYW1lIjoicGFydmVlbiIsImVtYWlsIjoicGFydmVlbkBnbWFpbC5jb20iLCJpYXQiOjE3NTU3ODkzNjgsImV4cCI6MTc1NTc5NjU2OH0.avwRqsIs_PcbwtqYgDVPW3EoVUunD6GMQrJB1b5hrJc",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userId\":\"68a737ab06084059382ac9cd\",\r\n    \"title\":\"shoping\",\r\n    \"description\":\"xyz bla bla\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:2001/api/tasks/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "2001",
+							"path": [
+								"api",
+								"tasks",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All task list",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2ODk4N2ZhMzgwNDJkYjBmMDE1MTA4ZDYiLCJuYW1lIjoic29tbmF0aCIsImVtYWlsIjoic29tbmF0aHNlbmFwYXRpNTk3OEBnbWFpbC5jb20iLCJpYXQiOjE3NTQ4MjYxNTgsImV4cCI6MTc1NDgzMzM1OH0.8CALe8Y7TJ0Lg8R3MMOcE4MdO2v8bQg6HMWhsHeKzkM",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\":\"gym\",\r\n    \"description\":\"asdfghjkl\"\r\n}"
+						},
+						"url": {
+							"raw": "http://localhost:2809/api/tasks/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "2809",
+							"path": [
+								"api",
+								"tasks",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "edit task",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGE3MzdhYjA2MDg0MDU5MzgyYWM5Y2QiLCJuYW1lIjoicGFydmVlbiIsImVtYWlsIjoicGFydmVlbkBnbWFpbC5jb20iLCJpYXQiOjE3NTU3OTA5MzgsImV4cCI6MTc1NTc5ODEzOH0.iyrGn--opXwi5yqNi7dBdHvsU5oBWlGypkML9e4WKZY",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"Complete assignment\",\r\n  \"description\": \"Implement editTask with full schema\",\r\n  \"priority\": \"High\",\r\n  \"dueDate\": \"2025-08-25T10:00:00.000Z\",\r\n  \"status\": \"Pending\",\r\n  \"order\": 2\r\n}"
+						},
+						"url": {
+							"raw": "http://localhost:2001/api/tasks/68a73b27c4df16d46e40ff06",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "2001",
+							"path": [
+								"api",
+								"tasks",
+								"68a73b27c4df16d46e40ff06"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete task",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGE3MzdhYjA2MDg0MDU5MzgyYWM5Y2QiLCJuYW1lIjoicGFydmVlbiIsImVtYWlsIjoicGFydmVlbkBnbWFpbC5jb20iLCJpYXQiOjE3NTU4Nzg1NTksImV4cCI6MTc1NTg4NTc1OX0.LOPtznVbxwjrUMmV5_zLFc7v0ZmI_NHuxIKmbKnpHTk",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:2001/api/tasks/68a73b27c4df16d46e40ff06",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "2001",
+							"path": [
+								"api",
+								"tasks",
+								"68a73b27c4df16d46e40ff06"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "mark/complete",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGE3MzdhYjA2MDg0MDU5MzgyYWM5Y2QiLCJuYW1lIjoicGFydmVlbiIsImVtYWlsIjoicGFydmVlbkBnbWFpbC5jb20iLCJpYXQiOjE3NTU4Nzg1NTksImV4cCI6MTc1NTg4NTc1OX0.LOPtznVbxwjrUMmV5_zLFc7v0ZmI_NHuxIKmbKnpHTk",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:2001/api/tasks/68a73b34c4df16d46e40ff08/complete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "2001",
+							"path": [
+								"api",
+								"tasks",
+								"68a73b34c4df16d46e40ff08",
+								"complete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "tasks/reorder",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGE3MzdhYjA2MDg0MDU5MzgyYWM5Y2QiLCJuYW1lIjoicGFydmVlbiIsImVtYWlsIjoicGFydmVlbkBnbWFpbC5jb20iLCJpYXQiOjE3NTU4Nzg1NTksImV4cCI6MTc1NTg4NTc1OX0.LOPtznVbxwjrUMmV5_zLFc7v0ZmI_NHuxIKmbKnpHTk",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"order\": [\"68a73b27c4df16d46e40ff06\", \"68a73b34c4df16d46e40ff08\", \"68a73b3fc4df16d46e40ff0a\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:2001/api/tasks/reorder",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "2001",
+							"path": [
+								"api",
+								"tasks",
+								"reorder"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "reminders",
+			"item": [
+				{
+					"name": "api/reminders/",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGE3MzdhYjA2MDg0MDU5MzgyYWM5Y2QiLCJuYW1lIjoicGFydmVlbiIsImVtYWlsIjoicGFydmVlbkBnbWFpbC5jb20iLCJpYXQiOjE3NTU4Nzg1NTksImV4cCI6MTc1NTg4NTc1OX0.LOPtznVbxwjrUMmV5_zLFc7v0ZmI_NHuxIKmbKnpHTk",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"taskId\": \"68a73aefc4df16d46e40ff04\",\r\n  \"type\": \"once\",\r\n  \"time\": \"2025-08-23T14:30:00.000Z\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:2001/api/reminders/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "2001",
+							"path": [
+								"api",
+								"reminders",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete reminder",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGE3MzdhYjA2MDg0MDU5MzgyYWM5Y2QiLCJuYW1lIjoicGFydmVlbiIsImVtYWlsIjoicGFydmVlbkBnbWFpbC5jb20iLCJpYXQiOjE3NTU4Nzg1NTksImV4cCI6MTc1NTg4NTc1OX0.LOPtznVbxwjrUMmV5_zLFc7v0ZmI_NHuxIKmbKnpHTk",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:2001/api/reminders/68a89c9f7d9e367092890569",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "2001",
+							"path": [
+								"api",
+								"reminders",
+								"68a89c9f7d9e367092890569"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "edit reminder",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGE3MzdhYjA2MDg0MDU5MzgyYWM5Y2QiLCJuYW1lIjoicGFydmVlbiIsImVtYWlsIjoicGFydmVlbkBnbWFpbC5jb20iLCJpYXQiOjE3NTU4Nzg1NTksImV4cCI6MTc1NTg4NTc1OX0.LOPtznVbxwjrUMmV5_zLFc7v0ZmI_NHuxIKmbKnpHTk",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"type\": \"weekly\",\r\n  \"time\": \"2025-08-23T07:30:00.000Z\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:2001/api/reminders/68a89c9f7d9e367092890569",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "2001",
+							"path": [
+								"api",
+								"reminders",
+								"68a89c9f7d9e367092890569"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "/reports/daily",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-access-token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGE3MzdhYjA2MDg0MDU5MzgyYWM5Y2QiLCJuYW1lIjoicGFydmVlbiIsImVtYWlsIjoicGFydmVlbkBnbWFpbC5jb20iLCJpYXQiOjE3NTU4Nzg1NTksImV4cCI6MTc1NTg4NTc1OX0.LOPtznVbxwjrUMmV5_zLFc7v0ZmI_NHuxIKmbKnpHTk",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:2001/api/reports/daily",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"reports",
+						"daily"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reports/weekly",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-access-token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGE3MzdhYjA2MDg0MDU5MzgyYWM5Y2QiLCJuYW1lIjoicGFydmVlbiIsImVtYWlsIjoicGFydmVlbkBnbWFpbC5jb20iLCJpYXQiOjE3NTU4Nzg1NTksImV4cCI6MTc1NTg4NTc1OX0.LOPtznVbxwjrUMmV5_zLFc7v0ZmI_NHuxIKmbKnpHTk",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:2001/api/reports/weekly",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"reports",
+						"weekly"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reports/stats",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-access-token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGE3MzdhYjA2MDg0MDU5MzgyYWM5Y2QiLCJuYW1lIjoicGFydmVlbiIsImVtYWlsIjoicGFydmVlbkBnbWFpbC5jb20iLCJpYXQiOjE3NTU4Nzg1NTksImV4cCI6MTc1NTg4NTc1OX0.LOPtznVbxwjrUMmV5_zLFc7v0ZmI_NHuxIKmbKnpHTk",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:2001/api/reports/stats",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"reports",
+						"stats"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

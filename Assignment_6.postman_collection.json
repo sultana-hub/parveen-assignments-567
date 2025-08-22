@@ -1,0 +1,409 @@
+{
+	"info": {
+		"_postman_id": "142529e4-1e9a-49b9-af12-964d192d6ef9",
+		"name": "Assignment_6",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "14898919"
+	},
+	"item": [
+		{
+			"name": "student signup",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Icy Student\",\r\n  \"email\": \"icy@yopmail.com\",\r\n  \"password\": \"abcd\",\r\n  \"role\": \"Student\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/auth/signup",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"auth",
+						"signup"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "auth/verify-email",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\":\"icy@yopmail.com\",\r\n    \"token\":\"0E185FA8A6E2\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/auth/verify-email",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"auth",
+						"verify-email"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "student login",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\":\"icy@yopmail.com\",\r\n    \"password\":\"abcd\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "admin login",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\":\"admin@yopmail.com\",\r\n    \"password\":\"abcd\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add courses",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTcwNjMyYTlhMGE0MTk1YjBjYTA3ZiIsInJvbGUiOiJBZG1pbiIsImlhdCI6MTc1NTc3NzU0NSwiZXhwIjoxNzU2MzgyMzQ1fQ.x6dShIHXchZ4KlE4ywlCVm-2olr1rYQLhVfNDF9P7VU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Cybersecurity Essentials\",\r\n  \"description\": \"Covers network security, penetration testing, and ethical hacking basics.\",\r\n  \"duration\": \"4 months\",\r\n  \"fees\": 22000\r\n}\r\n\r\n\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/courses/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"courses",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list courses/",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTcwNjMyYTlhMGE0MTk1YjBjYTA3ZiIsInJvbGUiOiJBZG1pbiIsImlhdCI6MTc1NTc3NzU0NSwiZXhwIjoxNzU2MzgyMzQ1fQ.x6dShIHXchZ4KlE4ywlCVm-2olr1rYQLhVfNDF9P7VU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/courses/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"courses",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "edit  course",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTcwNjMyYTlhMGE0MTk1YjBjYTA3ZiIsInJvbGUiOiJBZG1pbiIsImlhdCI6MTc1NTc3NzU0NSwiZXhwIjoxNzU2MzgyMzQ1fQ.x6dShIHXchZ4KlE4ywlCVm-2olr1rYQLhVfNDF9P7VU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n        \r\n        \"name\": \"Full Stack Web Development\",\r\n        \"description\": \"Learn MERN stack development including MongoDB, Express, React, and Node.js.\",\r\n        \"duration\": \"12 months\",\r\n        \"fees\": 50000\r\n     \r\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/courses/68a70c7c059b98a9f76229f7",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"courses",
+						"68a70c7c059b98a9f76229f7"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete course",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTcwNjMyYTlhMGE0MTk1YjBjYTA3ZiIsInJvbGUiOiJBZG1pbiIsImlhdCI6MTc1NTc3NzU0NSwiZXhwIjoxNzU2MzgyMzQ1fQ.x6dShIHXchZ4KlE4ywlCVm-2olr1rYQLhVfNDF9P7VU",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:2001/api/courses/68a70c7c059b98a9f76229f7",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"courses",
+						"68a70c7c059b98a9f76229f7"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add /batches/",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTcwNjMyYTlhMGE0MTk1YjBjYTA3ZiIsInJvbGUiOiJBZG1pbiIsImlhdCI6MTc1NTc3NzU0NSwiZXhwIjoxNzU2MzgyMzQ1fQ.x6dShIHXchZ4KlE4ywlCVm-2olr1rYQLhVfNDF9P7VU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"course\": \"68a70cf4059b98a9f7622a09\",\r\n  \"name\": \"UI/UX Batch - September 2025\",\r\n  \"startDate\": \"2025-09-25\",\r\n  \"endDate\": \"2026-3-25\",\r\n  \"assignedTeacher\": \"68a70795ec2c06016d96ee04\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/batches/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"batches",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "batches/assign",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTcwNjMyYTlhMGE0MTk1YjBjYTA3ZiIsInJvbGUiOiJBZG1pbiIsImlhdCI6MTc1NTc3NzU0NSwiZXhwIjoxNzU2MzgyMzQ1fQ.x6dShIHXchZ4KlE4ywlCVm-2olr1rYQLhVfNDF9P7VU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"batchId\": \"68a72e14b372713379eb2b25\",\r\n  \"studentIds\": [\r\n    \"68a714f7059b98a9f7622a59\",\r\n    \"68a71513059b98a9f7622a5c\"\r\n \r\n  ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/batches/assign",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"batches",
+						"assign"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "enrollments/",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTcwNjMyYTlhMGE0MTk1YjBjYTA3ZiIsInJvbGUiOiJBZG1pbiIsImlhdCI6MTc1NTc3NzU0NSwiZXhwIjoxNzU2MzgyMzQ1fQ.x6dShIHXchZ4KlE4ywlCVm-2olr1rYQLhVfNDF9P7VU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"student\": \"68a714f7059b98a9f7622a59\",\r\n  \"course\": \"68a70cd9059b98a9f7622a03\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:2001/api/enrollments/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "2001",
+					"path": [
+						"api",
+						"enrollments",
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
